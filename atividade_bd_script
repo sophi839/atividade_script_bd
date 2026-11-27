@@ -324,3 +324,25 @@ SELECT * FROM diagnostico_compatibilidade;
 -- 10. Testar tabela sessao_usuario
 SELECT * FROM sessao_usuario;
 
+SELECT
+nome, email, perfil
+
+FROM usuario
+WHERE perfil = 'DESENVOLVEDOR'
+ORDER BY nome ASC;
+
+SELECT
+modelo, sistema_operacional, memoria_ram_mb
+
+FROM dispositivo
+ORDER BY memoria_ram_mb DESC, modelo ASC
+LIMIT 4;
+
+SELECT
+aplicativo.nome, requisito_aplicativo.so_minimo, requisito_aplicativo.ram_minima_mb
+
+FROM requisito_aplicativo
+INNER JOIN aplicativo
+ON requisito_aplicativo.fk_aplicativo = aplicativo.id_aplicativo
+WHERE requisito_aplicativo.tipo = 'RECOMENDADO'
+ORDER BY requisito_aplicativo.ram_minima_mb DESC;
