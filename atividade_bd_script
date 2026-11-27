@@ -336,7 +336,7 @@ modelo, sistema_operacional, memoria_ram_mb
 
 FROM dispositivo
 ORDER BY memoria_ram_mb DESC, modelo ASC
-LIMIT 4;
+LIMIT 10;
 
 SELECT
 aplicativo.nome, requisito_aplicativo.so_minimo, requisito_aplicativo.ram_minima_mb
